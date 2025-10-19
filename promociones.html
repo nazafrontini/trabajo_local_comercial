@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Promociones | PRIME-BOOTS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="promociones.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <h1 class="title">PRIME-BOOTS</h1>
+      <nav class="nav">
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#historia">Historia</a>
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#contacto">Ubicación & Contacto</a>
+        <a href="promociones.html">Promociones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h3>Promociones</h3>
+    <p class="muted">Seleccioná productos y cantidades. Elegí una promoción para ver el ahorro.</p>
+
+    <section class="promo-panel">
+      <div class="promo-products">
+        <table class="promo-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="muted small">Aplican al 3×2: Mercurial Vapor 15, F50 Elite, Predator Elite.</p>
+      </div>
+
+      <div class="promo-actions">
+        <fieldset class="promo-set">
+          <legend>Elegí una promoción</legend>
+          <label class="promo-radio">
+            <input type="radio" name="promo" value="2x50" checked>
+            <span>Llevá 2: 50% en el segundo</span>
+          </label>
+          <label class="promo-radio">
+            <input type="radio" name="promo" value="3x2">
+            <span>3×2 en productos seleccionados</span>
+          </label>
+          <label class="promo-radio">
+            <input type="radio" name="promo" value="10off">
+            <span>10% de descuento por compras ≥ $30.000</span>
+          </label>
+        </fieldset>
+
+        <div class="promo-results">
+          <div class="result-row">
+            <span>Total sin descuento</span>
+            <strong id="subtotal">$0</strong>
+          </div>
+          <div class="result-row">
+            <span>Descuento aplicado</span>
+            <strong id="descuento">$0</strong>
+          </div>
+          <div class="result-row total">
+            <span>Total final con ahorro</span>
+            <strong id="total">$0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2025 · PRIME-BOOTS – DOT Baires</small>
+    </div>
+  </footer>
+
+  <script src="promociones.js" defer></script>
+</body>
+</html>

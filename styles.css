@@ -1,166 +1,43 @@
-/* =========================
-   Estilos completos – simple + estético
-   (fondo blanco, AVIF en hero, grilla auto-fit)
-   ========================= */
 :root{
-  --text:#111;
-  --muted:#666;
-  --border:#e6e6e6;
-  --maxw:1100px;
-  --bg:#fff;
-
-  /* Acentos (podés cambiarlos) */
-  --accent:#ff6a00;      /* Nike */
-  --accent-2:#0e6dfd;    /* Adidas */
-
-  /* Colores por marca en títulos */
-  --brand-nike:#ff6a00;
-  --brand-adidas:#0e6dfd;
+  --text:#111; --muted:#666; --border:#e6e6e6; --maxw:1100px; --bg:#fff;
+  --accent:#ff6a00; --accent-2:#0e6dfd; --brand-nike:#ff6a00; --brand-adidas:#0e6dfd;
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html,body{
-  margin:0; padding:0;
-  background:var(--bg); color:var(--text);
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
-}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
 img{display:block; max-width:100%; height:auto}
 .container{width:100%; max-width:var(--maxw); margin:0 auto; padding:0 16px}
-
-/* =========================
-   Header / Nav (acento + sombra suave)
-   ========================= */
-.site-header{
-  position:sticky; top:0; z-index:20;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0)) ,
-    #fff;
-  border-bottom:1px solid var(--border);
-  box-shadow:0 3px 10px rgba(0,0,0,.04);
-}
-.site-header::before{
-  content:""; display:block; height:3px;
-  background:linear-gradient(90deg, var(--accent), var(--accent-2));
-}
-.header-wrap{
-  display:flex; align-items:center; justify-content:space-between;
-  gap:12px; padding:10px 0;
-}
+.site-header{position:sticky; top:0; z-index:20; background:linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,0)), #fff; border-bottom:1px solid var(--border); box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.site-header::before{content:""; display:block; height:3px; background:linear-gradient(90deg, var(--accent), var(--accent-2))}
+.header-wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0}
 .title{margin:0; font-size:22px}
-
-/* Menú con subrayado animado */
 .nav{display:flex; gap:14px; flex-wrap:wrap}
-.nav a{
-  position:relative;
-  color:#000; text-decoration:none; padding:8px 10px; border-radius:10px;
-}
-.nav a::after{
-  content:""; position:absolute; left:10px; right:10px; bottom:6px; height:2px;
-  background:linear-gradient(90deg, var(--accent), var(--accent-2));
-  transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
-  border-radius:2px;
-}
+.nav a{position:relative; color:#000; text-decoration:none; padding:8px 10px; border-radius:10px}
+.nav a::after{content:""; position:absolute; left:10px; right:10px; bottom:6px; height:2px; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transform:scaleX(0); transform-origin:left; transition:transform .25s ease; border-radius:2px}
 .nav a:hover{background:#f7f7f7}
 .nav a:hover::after{transform:scaleX(1)}
-
-/* =========================
-   Hero (texto + imagen AVIF)
-   ========================= */
-.hero{
-  display:grid; grid-template-columns:1.1fr .9fr; gap:18px;
-  padding:24px 0 8px;
-}
-@media (max-width:760px){
-  .hero{grid-template-columns:1fr}
-}
+.hero{display:grid; grid-template-columns:1.1fr .9fr; gap:18px; padding:24px 0 8px}
+@media (max-width:760px){ .hero{grid-template-columns:1fr} }
 .hero-text h2{margin:0 0 8px; font-size:28px}
 .lead{color:var(--muted); margin:0 0 14px}
-
-/* Imagen del hero (AVIF) */
-.hero-img{
-  border:1px solid var(--border);
-  border-radius:14px;
-  min-height:240px;                 /* Podés subir a 260–320px si querés más presencia */
-  background:#f4f4f4 url("IMG/ronaldo-nazario.avif") center/cover no-repeat;
-  box-shadow:0 8px 22px rgba(0,0,0,.06);
-}
-
-/* =========================
-   Secciones / Títulos con marcador
-   ========================= */
+.hero-img{border:1px solid var(--border); border-radius:14px; min-height:240px; background:#f4f4f4 url("IMG/ronaldo-nazario.avif") center/cover no-repeat; box-shadow:0 8px 22px rgba(0,0,0,.06)}
 .section{padding:26px 0}
-.section h3{
-  margin:0 0 12px; font-size:20px; position:relative; padding-left:12px;
-}
-.section h3::before{
-  content:""; position:absolute; left:0; top:4px; bottom:4px; width:4px;
-  background:linear-gradient(180deg, var(--accent), var(--accent-2));
-  border-radius:4px;
-}
+.section h3{margin:0 0 12px; font-size:20px; position:relative; padding-left:12px}
+.section h3::before{content:""; position:absolute; left:0; top:4px; bottom:4px; width:4px; background:linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius:4px}
 .muted{color:var(--muted)}
-
-/* =========================
-   Productos (grilla responsive equilibrada)
-   ========================= */
 .brand-heading{margin:18px 0 10px; font-size:18px}
 .brand-heading#nike{color:var(--brand-nike)}
 .brand-heading#adidas{color:var(--brand-adidas)}
-
-/* Grilla auto-fit: se adapta sola (evita “4 y 1”) */
-.grid{
-  display:grid;
-  gap:14px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  align-items:start;
-}
-
-.card{
-  border:1px solid var(--border);
-  border-radius:12px; overflow:hidden; background:#fff;
-  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-}
-.card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 10px 18px rgba(0,0,0,.05);
-  border-color:#ddd;
-}
-.card img{
-  width:100%; height:auto;
-  aspect-ratio:4 / 3;       /* todas parejitas */
-  object-fit:cover;         /* recorte prolijo si la foto es alta/ancha */
-  background:#f8f8f8;
-}
-.card figcaption{
-  display:grid; gap:4px; padding:10px 12px; border-top:1px solid var(--border);
-}
+.grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); align-items:start}
+.card{border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#fff; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+.card:hover{transform:translateY(-2px); box-shadow:0 10px 18px rgba(0,0,0,.05); border-color:#ddd}
+.card img{width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; background:#f8f8f8}
+.card figcaption{display:grid; gap:4px; padding:10px 12px; border-top:1px solid var(--border)}
 .name{font-weight:600; font-size:14px}
 .line{color:var(--muted); font-size:13px}
 .price{font-weight:700}
-
-/* =========================
-   Ubicación & Contacto
-   ========================= */
-.contact-grid{
-  display:grid; grid-template-columns:1fr 1fr; gap:14px;
-}
-@media (max-width:760px){
-  .contact-grid{grid-template-columns:1fr}
-}
-.contact-card{
-  border:1px solid var(--border); border-radius:12px;
-  padding:14px; background:#fff;
-}
-.map-card{
-  border:1px solid var(--border); border-radius:12px;
-  overflow:hidden; background:#fff;
-}
-
-/* =========================
-   Footer
-   ========================= */
-.site-footer{
-  border-top:1px solid var(--border);
-  padding:14px 0; color:var(--muted); font-size:13px;
-  background:linear-gradient(180deg, #fff, #fafafa);
-}
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media (max-width:760px){ .contact-grid{grid-template-columns:1fr} }
+.contact-card{border:1px solid var(--border); border-radius:12px; padding:14px; background:#fff}
+.map-card{border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#fff}
+.site-footer{border-top:1px solid var(--border); padding:14px 0; color:var(--muted); font-size:13px; background:linear-gradient(180deg, #fff, #fafafa)}
